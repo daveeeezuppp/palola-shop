@@ -40,8 +40,8 @@ class OrderController extends Controller
     public function update(Request $request, Order $order)
     {
         $request->validate([
-            'status' => 'required|string|in:pending,processing,completed,cancelled',
-            'payment_status' => 'required|string|in:pending,paid,failed',
+            'status' => 'required|string|in:pending,processing,shipped,delivered,cancelled',
+            'payment_status' => 'required|string|in:pending,paid,failed,refunded',
         ]);
 
         $order->status = $request->status;

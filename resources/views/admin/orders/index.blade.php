@@ -102,7 +102,7 @@
                             <div class="text-xs text-gray-400">{{ $order->created_at->format('H:i') }}</div>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                            ${{ number_format($order->total_amount, 2) }}
+                            ${{ number_format($order->total_amount ?? 0, 2) }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             @php
@@ -113,24 +113,24 @@
                                     'delivered' => 'bg-green-100 text-green-800',
                                     'cancelled' => 'bg-red-100 text-red-800',
                                 ];
-                                $statusClass = $statusClasses[$order->status] ?? 'bg-gray-100 text-gray-800';
+                                $statusClass = $statusClasses[$order->status ?? 'pending'] ?? 'bg-gray-100 text-gray-800';
                             @endphp
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium {{ $statusClass }}">
-                                {{ ucfirst($order->status) }}
+                                {{ ucfirst($order->status ?? 'Pending') }}
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             @php
                                 $paymentStatusClasses = [
                                     'pending' => 'bg-yellow-100 text-yellow-800',
-                                    'completed' => 'bg-green-100 text-green-800',
+                                    'paid' => 'bg-green-100 text-green-800',
                                     'failed' => 'bg-red-100 text-red-800',
                                     'refunded' => 'bg-purple-100 text-purple-800',
                                 ];
-                                $paymentStatusClass = $paymentStatusClasses[$order->payment_status] ?? 'bg-gray-100 text-gray-800';
+                                $paymentStatusClass = $paymentStatusClasses[$order->payment_status ?? 'pending'] ?? 'bg-gray-100 text-gray-800';
                             @endphp
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium {{ $paymentStatusClass }}">
-                                {{ ucfirst($order->payment_status) }}
+                                {{ ucfirst($order->payment_status ?? 'Pending') }}
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -162,7 +162,7 @@
         <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
             <div class="flex items-center justify-between">
                 <div class="text-sm text-gray-700">
-                    Showing <span class="font-medium">{{ $orders->firstItem() }}</span> to <span class="font-medium">{{ $orders->lastItem() }}</span> of <span class="font-medium">{{ $orders->total() }}</span> results
+                    Showing <span class="font-medium">{{ $orders->firstItem() ?? 0 }}</span> to <span class="font-medium">{{ $orders->lastItem() ?? 0 }}</span> of <span class="font-medium">{{ $orders->total() ?? 0 }}</span> results
                 </div>
                 <div>
                     {{ $orders->links() }}
